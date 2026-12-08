@@ -2,8 +2,14 @@ name: Validate assets
 on:
   push:
     branches: [main]
-    paths-ignore: [channel/stable.json]
+    paths-ignore:
+      - channel/stable.json
+      - assessments/**
+      - channel/assessments/**
   pull_request:
+    paths-ignore:
+      - assessments/**
+      - channel/assessments/**
 permissions:
   contents: read
 concurrency:

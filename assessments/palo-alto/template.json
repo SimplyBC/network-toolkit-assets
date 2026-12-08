@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": 1,
+  "engine": 2,
+  "vendor": "palo-alto",
+  "version": "0.9.0",
+  "sequence": 3,
+  "issuedAt": 1796741826,
+  "expiresAt": 1812293886,
+  "products": {
+    "firewall": {
+      "label": "PAN-OS firewall",
+      "versions": [
+        10,
+        11,
+        12
+      ],
+      "checks": [
+        {
+          "id": "management.disable-http",
+          "title": "Plaintext HTTP management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-http",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.disable-telnet",
+          "title": "Telnet management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-telnet",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.permitted",
+          "title": "Management permitted addresses",
+          "path": ".//devices/entry/deviceconfig/system/permitted-ip/entry",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Restrict management to approved administration networks.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.idle",
+          "title": "Administrator idle timeout",
+          "path": ".//devices/entry/deviceconfig/setting/management/idle-timeout",
+          "operator": "range",
+          "expected": [
+            1,
+            30
+          ],
+          "recommendation": "Use a non-zero timeout of at most 30 minutes; confirm organisational requirements.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-attempts",
+          "title": "Administrator failed-login threshold",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/failed-attempts",
+          "operator": "range",
+          "expected": [
+            1,
+            5
+          ],
+          "recommendation": "Review a finite login-failure threshold and recovery procedure.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-time",
+          "title": "Administrator lockout duration",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/lockout-time",
+          "operator": "minimum",
+          "expected": 15,
+          "recommendation": "Review a lockout duration of at least 15 minutes against policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "time.redundancy",
+          "title": "Distinct configured NTP servers",
+          "path": ".//devices/entry/deviceconfig/system/ntp-servers/*/ntp-server-address",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure distinct trusted time sources; this does not verify synchronisation.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "dns.redundancy",
+          "title": "Distinct configured DNS servers",
+          "path": ".//devices/entry/deviceconfig/system/dns-setting/servers/*",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure independent resolvers; this does not verify reachability.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.auto-acquire-commit-lock",
+          "title": "Automatic commit lock",
+          "path": ".//devices/entry/deviceconfig/setting/management/auto-acquire-commit-lock",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.enable-certificate-expiration-check",
+          "title": "Certificate expiration checking",
+          "path": ".//devices/entry/deviceconfig/setting/management/enable-certificate-expiration-check",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.enabled",
+          "title": "Local password complexity enabled",
+          "path": ".//mgt-config/password-complexity/enabled",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-length",
+          "title": "Local password minimum length",
+          "path": ".//mgt-config/password-complexity/minimum-length",
+          "operator": "minimum",
+          "expected": 12,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-uppercase-letters",
+          "title": "Local password minimum uppercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-lowercase-letters",
+          "title": "Local password minimum lowercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-numeric-letters",
+          "title": "Local password minimum numeric letters",
+          "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-special-characters",
+          "title": "Local password minimum special characters",
+          "path": ".//mgt-config/password-complexity/minimum-special-characters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.password-history-count",
+          "title": "Local password password history count",
+          "path": ".//mgt-config/password-complexity/password-history-count",
+          "operator": "minimum",
+          "expected": 24,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "policy.rematch",
+          "title": "Session rematch on commit",
+          "path": ".//devices/entry/deviceconfig/setting/config/rematch",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review session-rematch behaviour and application impact.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "policy"
+          ]
+        },
+        {
+          "id": "policy.log-end",
+          "title": "Security rules log at session end",
+          "path": ".//rulebase/security/rules/entry/log-end",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review logging on applicable rules; absent declarations and rule inheritance require separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "policy"
+          ]
+        },
+        {
+          "id": "profiles.antivirus",
+          "title": "Antivirus decoder action",
+          "path": ".//profiles/virus/entry/decoder/entry/action",
+          "operator": "all-equal",
+          "expected": "reset-both",
+          "recommendation": "Review each enabled antivirus decoder action against the intended policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "profiles"
+          ]
+        },
+        {
+          "id": "profiles.wildfire",
+          "title": "WildFire decoder action",
+          "path": ".//profiles/virus/entry/decoder/entry/wildfire-action",
+          "operator": "all-equal",
+          "expected": "reset-both",
+          "recommendation": "Review WildFire verdict enforcement and exceptions.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "profiles"
+          ]
+        },
+        {
+          "id": "password.new-password-differs-by-characters",
+          "title": "Local password new password differs by characters",
+          "path": ".//mgt-config/password-complexity/new-password-differs-by-characters",
+          "operator": "minimum",
+          "expected": 3,
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.block-username-inclusion",
+          "title": "Local password password change username check",
+          "path": ".//mgt-config/password-complexity/block-username-inclusion",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {
+        "excludedProfilePrefixes": [
+          "Alert-"
+        ],
+        "antivirusDecoders": [
+          "smtp",
+          "smb",
+          "pop3",
+          "imap",
+          "http2",
+          "http",
+          "ftp"
+        ],
+        "mlavEngines": [
+          "Executable Linked Format",
+          "PowerShell Script 1",
+          "PowerShell Script 2",
+          "Windows Executables",
+          "MSOffice",
+          "MachO",
+          "OOXML",
+          "Shell"
+        ],
+        "spywareEngines": [
+          "HTTP Command and Control detector",
+          "HTTP2 Command and Control detector",
+          "SSL Command and Control detector",
+          "Unknown-TCP Command and Control detector",
+          "Unknown-UDP Command and Control detector"
+        ],
+        "vulnerabilityEngines": [
+          "SQL Injection",
+          "Command Injection"
+        ],
+        "sinkholeAddresses": [
+          "pan-sinkhole-default-ip",
+          "::1",
+          "sinkhole.paloaltonetworks.com",
+          "2600:5200::1"
+        ],
+        "sinkholeDestinations": [
+          "sinkhole.paloaltonetworks.com",
+          "198.135.184.22"
+        ],
+        "highRiskLists": [
+          "panw-highrisk-ip-list",
+          "panw-known-ip-list",
+          "panw-bulletproof-ip-list"
+        ],
+        "untrustZoneNames": [
+          "untrust",
+          "internet",
+          "outside",
+          "External-L3",
+          "WAN",
+          "untrusted",
+          "External",
+          "PUBLIC"
+        ],
+        "privateNetworks": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16"
+        ],
+        "noDecryptCategories": [
+          "financial-services",
+          "government",
+          "health-and-medicine"
+        ],
+        "urlBlockCategories": [
+          "browser-runtime-attack",
+          "command-and-control",
+          "compromised-website",
+          "copyright-infringement",
+          "dynamic-dns",
+          "extremism",
+          "grayware",
+          "hacking",
+          "insufficient-content",
+          "malware",
+          "newly-registered-domain",
+          "not-resolved",
+          "parked",
+          "peer-to-peer",
+          "phishing",
+          "proxy-avoidance-and-anonymizers",
+          "questionable",
+          "ransomware",
+          "remote-access",
+          "unknown"
+        ],
+        "urlCategories": [
+          "abortion",
+          "abused-drugs",
+          "adult",
+          "alcohol-and-tobacco",
+          "artificial-intelligence",
+          "auctions",
+          "browser-runtime-attack",
+          "business-and-economy",
+          "command-and-control",
+          "compromised-website",
+          "computer-and-internet-info",
+          "content-delivery-networks",
+          "copyright-infringement",
+          "cryptocurrency",
+          "dating",
+          "dynamic-dns",
+          "educational-institutions",
+          "encrypted-dns",
+          "entertainment-and-arts",
+          "extremism",
+          "file-converter",
+          "financial-services",
+          "gambling",
+          "games",
+          "government",
+          "grayware",
+          "hacking",
+          "health-and-medicine",
+          "high-risk",
+          "home-and-garden",
+          "hunting-and-fishing",
+          "insufficient-content",
+          "internet-communications-and-telephony",
+          "internet-portals",
+          "job-search",
+          "legal",
+          "low-risk",
+          "malware",
+          "marijuana",
+          "medium-risk",
+          "military",
+          "motor-vehicles",
+          "music",
+          "newly-registered-domain",
+          "news",
+          "not-resolved",
+          "nudity",
+          "online-storage-and-backup",
+          "parked",
+          "peer-to-peer",
+          "personal-sites-and-blogs",
+          "philosophy-and-political-advocacy",
+          "phishing",
+          "private-ip-addresses",
+          "proxy-avoidance-and-anonymizers",
+          "questionable",
+          "ransomware",
+          "real-estate",
+          "real-time-detection",
+          "recreation-and-hobbies",
+          "reference-and-research",
+          "religion",
+          "remote-access",
+          "scanning-activity",
+          "search-engines",
+          "sex-education",
+          "shareware-and-freeware",
+          "shopping",
+          "social-networking",
+          "society",
+          "sports",
+          "stock-advice-and-tools",
+          "streaming-media",
+          "swimsuits-and-intimate-apparel",
+          "training-and-tools",
+          "translation",
+          "travel",
+          "unknown",
+          "weapons",
+          "web-advertisements",
+          "web-based-email",
+          "web-hosting",
+          "AI-code-assistant",
+          "AI-conversational-assistant",
+          "AI-data-and-workflow-optimizer",
+          "AI-media-service",
+          "AI-meeting-assistant",
+          "AI-platform-service",
+          "AI-website-generator",
+          "AI-writing-assistant"
+        ],
+        "wildfireAnalysis": "public-cloud",
+        "wildfireClouds": [
+          "uk.wildfire.paloaltonetworks.com"
+        ],
+        "wildfireFileLimits": {
+          "pe": 16,
+          "apk": 30,
+          "pdf": 3072,
+          "ms-office": 16384,
+          "jar": 5,
+          "flash": 5,
+          "MacOSX": 10,
+          "archive": 50,
+          "linux": 50,
+          "script": 20,
+          "eml": 5
+        },
+        "decryptionSettings": {
+          "ssl-forward-proxy/block-expired-certificate": "yes",
+          "ssl-forward-proxy/block-untrusted-issuer": "yes",
+          "ssl-forward-proxy/block-unknown-cert": "yes",
+          "ssl-forward-proxy/block-timeout-cert": "yes",
+          "ssl-forward-proxy/block-unsupported-version": "yes",
+          "ssl-forward-proxy/block-unsupported-cipher": "yes",
+          "ssl-no-proxy/block-expired-certificate": "yes",
+          "ssl-no-proxy/block-untrusted-issuer": "yes",
+          "ssh-proxy/block-unsupported-version": "yes",
+          "ssh-proxy/block-unsupported-alg": "yes",
+          "ssl-protocol-settings/min-version": [
+            "tls1-2",
+            "tls1-3"
+          ],
+          "ssl-protocol-settings/max-version": [
+            "max",
+            "tls1-3"
+          ],
+          "ssl-protocol-settings/keyxchg-algo-rsa": "no",
+          "ssl-protocol-settings/enc-algo-3des": "no",
+          "ssl-protocol-settings/enc-algo-rc4": "no",
+          "ssl-protocol-settings/auth-algo-sha1": "no"
+        },
+        "zoneSettings": {
+          "discard-ip-spoof": "yes",
+          "discard-malformed-option": "yes",
+          "remove-tcp-timestamp": "yes",
+          "strip-tcp-fast-open-and-data": "no",
+          "strip-mptcp-option": "global"
+        },
+        "reconnaissance": {
+          "8001": [
+            2,
+            100
+          ],
+          "8002": [
+            10,
+            100
+          ],
+          "8003": [
+            2,
+            100
+          ],
+          "8006": [
+            2,
+            4
+          ]
+        },
+        "recurrenceOrder": [
+          "weekly",
+          "daily",
+          "hourly",
+          "every-30-mins",
+          "real-time"
+        ],
+        "dynamicUpdates": {
+          "threats": "weekly",
+          "anti-virus": "daily",
+          "global-protect-clientless-vpn": "weekly",
+          "wildfire": "real-time"
+        },
+        "certificateWarningDays": 30,
+        "licenseWarningDays": 90,
+        "contentAgeDays": {
+          "app": 7,
+          "threat": 7,
+          "av": 2
+        },
+        "capacityWarningPercent": 80,
+        "unusedRuleDays": 90,
+        "versionTargets": {
+          "10.2": "10.2.18-h10",
+          "11.1": "11.1.16-h2",
+          "11.2": "11.2.10-h14",
+          "12.1": "12.1.7-h3"
+        },
+        "unsupportedTrains": [
+          "8",
+          "9",
+          "10.1",
+          "11.0"
+        ],
+        "logWindowDays": 30
+      }
+    },
+    "panorama": {
+      "label": "Panorama",
+      "versions": [
+        10,
+        11,
+        12
+      ],
+      "checks": [
+        {
+          "id": "management.disable-http",
+          "title": "Plaintext HTTP management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-http",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.disable-telnet",
+          "title": "Telnet management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-telnet",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.permitted",
+          "title": "Management permitted addresses",
+          "path": ".//devices/entry/deviceconfig/system/permitted-ip/entry",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Restrict management to approved administration networks.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.idle",
+          "title": "Administrator idle timeout",
+          "path": ".//devices/entry/deviceconfig/setting/management/idle-timeout",
+          "operator": "range",
+          "expected": [
+            1,
+            30
+          ],
+          "recommendation": "Use a non-zero timeout of at most 30 minutes; confirm organisational requirements.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-attempts",
+          "title": "Administrator failed-login threshold",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/failed-attempts",
+          "operator": "range",
+          "expected": [
+            1,
+            5
+          ],
+          "recommendation": "Review a finite login-failure threshold and recovery procedure.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-time",
+          "title": "Administrator lockout duration",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/lockout-time",
+          "operator": "minimum",
+          "expected": 15,
+          "recommendation": "Review a lockout duration of at least 15 minutes against policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "time.redundancy",
+          "title": "Distinct configured NTP servers",
+          "path": ".//devices/entry/deviceconfig/system/ntp-servers/*/ntp-server-address",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure distinct trusted time sources; this does not verify synchronisation.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "dns.redundancy",
+          "title": "Distinct configured DNS servers",
+          "path": ".//devices/entry/deviceconfig/system/dns-setting/servers/*",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure independent resolvers; this does not verify reachability.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.auto-acquire-commit-lock",
+          "title": "Automatic commit lock",
+          "path": ".//devices/entry/deviceconfig/setting/management/auto-acquire-commit-lock",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.enable-certificate-expiration-check",
+          "title": "Certificate expiration checking",
+          "path": ".//devices/entry/deviceconfig/setting/management/enable-certificate-expiration-check",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.enabled",
+          "title": "Local password complexity enabled",
+          "path": ".//mgt-config/password-complexity/enabled",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-length",
+          "title": "Local password minimum length",
+          "path": ".//mgt-config/password-complexity/minimum-length",
+          "operator": "minimum",
+          "expected": 12,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-uppercase-letters",
+          "title": "Local password minimum uppercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-lowercase-letters",
+          "title": "Local password minimum lowercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-numeric-letters",
+          "title": "Local password minimum numeric letters",
+          "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-special-characters",
+          "title": "Local password minimum special characters",
+          "path": ".//mgt-config/password-complexity/minimum-special-characters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.password-history-count",
+          "title": "Local password password history count",
+          "path": ".//mgt-config/password-complexity/password-history-count",
+          "operator": "minimum",
+          "expected": 24,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.new-password-differs-by-characters",
+          "title": "Local password new password differs by characters",
+          "path": ".//mgt-config/password-complexity/new-password-differs-by-characters",
+          "operator": "minimum",
+          "expected": 3,
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.block-username-inclusion",
+          "title": "Local password password change username check",
+          "path": ".//mgt-config/password-complexity/block-username-inclusion",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {
+        "excludedProfilePrefixes": [
+          "Alert-"
+        ],
+        "antivirusDecoders": [
+          "smtp",
+          "smb",
+          "pop3",
+          "imap",
+          "http2",
+          "http",
+          "ftp"
+        ],
+        "mlavEngines": [
+          "Executable Linked Format",
+          "PowerShell Script 1",
+          "PowerShell Script 2",
+          "Windows Executables",
+          "MSOffice",
+          "MachO",
+          "OOXML",
+          "Shell"
+        ],
+        "spywareEngines": [
+          "HTTP Command and Control detector",
+          "HTTP2 Command and Control detector",
+          "SSL Command and Control detector",
+          "Unknown-TCP Command and Control detector",
+          "Unknown-UDP Command and Control detector"
+        ],
+        "vulnerabilityEngines": [
+          "SQL Injection",
+          "Command Injection"
+        ],
+        "sinkholeAddresses": [
+          "pan-sinkhole-default-ip",
+          "::1",
+          "sinkhole.paloaltonetworks.com",
+          "2600:5200::1"
+        ],
+        "sinkholeDestinations": [
+          "sinkhole.paloaltonetworks.com",
+          "198.135.184.22"
+        ],
+        "highRiskLists": [
+          "panw-highrisk-ip-list",
+          "panw-known-ip-list",
+          "panw-bulletproof-ip-list"
+        ],
+        "untrustZoneNames": [
+          "untrust",
+          "internet",
+          "outside",
+          "External-L3",
+          "WAN",
+          "untrusted",
+          "External",
+          "PUBLIC"
+        ],
+        "privateNetworks": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16"
+        ],
+        "noDecryptCategories": [
+          "financial-services",
+          "government",
+          "health-and-medicine"
+        ],
+        "urlBlockCategories": [
+          "browser-runtime-attack",
+          "command-and-control",
+          "compromised-website",
+          "copyright-infringement",
+          "dynamic-dns",
+          "extremism",
+          "grayware",
+          "hacking",
+          "insufficient-content",
+          "malware",
+          "newly-registered-domain",
+          "not-resolved",
+          "parked",
+          "peer-to-peer",
+          "phishing",
+          "proxy-avoidance-and-anonymizers",
+          "questionable",
+          "ransomware",
+          "remote-access",
+          "unknown"
+        ],
+        "urlCategories": [
+          "abortion",
+          "abused-drugs",
+          "adult",
+          "alcohol-and-tobacco",
+          "artificial-intelligence",
+          "auctions",
+          "browser-runtime-attack",
+          "business-and-economy",
+          "command-and-control",
+          "compromised-website",
+          "computer-and-internet-info",
+          "content-delivery-networks",
+          "copyright-infringement",
+          "cryptocurrency",
+          "dating",
+          "dynamic-dns",
+          "educational-institutions",
+          "encrypted-dns",
+          "entertainment-and-arts",
+          "extremism",
+          "file-converter",
+          "financial-services",
+          "gambling",
+          "games",
+          "government",
+          "grayware",
+          "hacking",
+          "health-and-medicine",
+          "high-risk",
+          "home-and-garden",
+          "hunting-and-fishing",
+          "insufficient-content",
+          "internet-communications-and-telephony",
+          "internet-portals",
+          "job-search",
+          "legal",
+          "low-risk",
+          "malware",
+          "marijuana",
+          "medium-risk",
+          "military",
+          "motor-vehicles",
+          "music",
+          "newly-registered-domain",
+          "news",
+          "not-resolved",
+          "nudity",
+          "online-storage-and-backup",
+          "parked",
+          "peer-to-peer",
+          "personal-sites-and-blogs",
+          "philosophy-and-political-advocacy",
+          "phishing",
+          "private-ip-addresses",
+          "proxy-avoidance-and-anonymizers",
+          "questionable",
+          "ransomware",
+          "real-estate",
+          "real-time-detection",
+          "recreation-and-hobbies",
+          "reference-and-research",
+          "religion",
+          "remote-access",
+          "scanning-activity",
+          "search-engines",
+          "sex-education",
+          "shareware-and-freeware",
+          "shopping",
+          "social-networking",
+          "society",
+          "sports",
+          "stock-advice-and-tools",
+          "streaming-media",
+          "swimsuits-and-intimate-apparel",
+          "training-and-tools",
+          "translation",
+          "travel",
+          "unknown",
+          "weapons",
+          "web-advertisements",
+          "web-based-email",
+          "web-hosting",
+          "AI-code-assistant",
+          "AI-conversational-assistant",
+          "AI-data-and-workflow-optimizer",
+          "AI-media-service",
+          "AI-meeting-assistant",
+          "AI-platform-service",
+          "AI-website-generator",
+          "AI-writing-assistant"
+        ],
+        "wildfireAnalysis": "public-cloud",
+        "wildfireClouds": [
+          "uk.wildfire.paloaltonetworks.com"
+        ],
+        "wildfireFileLimits": {
+          "pe": 16,
+          "apk": 30,
+          "pdf": 3072,
+          "ms-office": 16384,
+          "jar": 5,
+          "flash": 5,
+          "MacOSX": 10,
+          "archive": 50,
+          "linux": 50,
+          "script": 20,
+          "eml": 5
+        },
+        "decryptionSettings": {
+          "ssl-forward-proxy/block-expired-certificate": "yes",
+          "ssl-forward-proxy/block-untrusted-issuer": "yes",
+          "ssl-forward-proxy/block-unknown-cert": "yes",
+          "ssl-forward-proxy/block-timeout-cert": "yes",
+          "ssl-forward-proxy/block-unsupported-version": "yes",
+          "ssl-forward-proxy/block-unsupported-cipher": "yes",
+          "ssl-no-proxy/block-expired-certificate": "yes",
+          "ssl-no-proxy/block-untrusted-issuer": "yes",
+          "ssh-proxy/block-unsupported-version": "yes",
+          "ssh-proxy/block-unsupported-alg": "yes",
+          "ssl-protocol-settings/min-version": [
+            "tls1-2",
+            "tls1-3"
+          ],
+          "ssl-protocol-settings/max-version": [
+            "max",
+            "tls1-3"
+          ],
+          "ssl-protocol-settings/keyxchg-algo-rsa": "no",
+          "ssl-protocol-settings/enc-algo-3des": "no",
+          "ssl-protocol-settings/enc-algo-rc4": "no",
+          "ssl-protocol-settings/auth-algo-sha1": "no"
+        },
+        "zoneSettings": {
+          "discard-ip-spoof": "yes",
+          "discard-malformed-option": "yes",
+          "remove-tcp-timestamp": "yes",
+          "strip-tcp-fast-open-and-data": "no",
+          "strip-mptcp-option": "global"
+        },
+        "reconnaissance": {
+          "8001": [
+            2,
+            100
+          ],
+          "8002": [
+            10,
+            100
+          ],
+          "8003": [
+            2,
+            100
+          ],
+          "8006": [
+            2,
+            4
+          ]
+        },
+        "recurrenceOrder": [
+          "weekly",
+          "daily",
+          "hourly",
+          "every-30-mins",
+          "real-time"
+        ],
+        "dynamicUpdates": {
+          "threats": "weekly",
+          "anti-virus": "daily",
+          "global-protect-clientless-vpn": "weekly",
+          "wildfire": "real-time"
+        },
+        "certificateWarningDays": 30,
+        "licenseWarningDays": 90,
+        "contentAgeDays": {
+          "app": 7,
+          "threat": 7,
+          "av": 2
+        },
+        "capacityWarningPercent": 80,
+        "unusedRuleDays": 90,
+        "versionTargets": {
+          "10.2": "10.2.18-h10",
+          "11.1": "11.1.16-h2",
+          "11.2": "11.2.10-h14",
+          "12.1": "12.1.7-h3"
+        },
+        "unsupportedTrains": [
+          "8",
+          "9",
+          "10.1",
+          "11.0"
+        ],
+        "logWindowDays": 30
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "hpe",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "hp_comware": {
+      "label": "HPE Comware",
+      "versions": [],
+      "checks": [
+        {
+          "id": "hp-comware.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "display current-configuration"
+            ]
+          },
+          "path": "(?mi)^\\s*ntp-service unicast-server\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/comware/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-comware.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "display current-configuration"
+            ]
+          },
+          "path": "(?mi)^\\s*info-center loghost\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/comware/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-comware.ssh.enablement.declaration",
+          "title": "SSH enablement declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "display current-configuration"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:stelnet|ssh) server (enable|disable)\\s*$",
+          "operator": "all-equal",
+          "expected": "enable",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/comware/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-comware.snmpv3.explicit.selection",
+          "title": "SNMPv3 explicit selection",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "display current-configuration"
+            ]
+          },
+          "path": "(?mi)^\\s*snmp-agent sys-info version (v3)\\s*$",
+          "operator": "all-equal",
+          "expected": "v3",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/comware/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-comware.clock.synchronization",
+          "title": "Clock synchronization",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "display ntp-service status"
+            ]
+          },
+          "path": "(?mi)^\\s*Clock status:\\s*(synchronized|unsynchronized)\\s*$",
+          "operator": "all-equal",
+          "expected": "synchronized",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/comware/",
+          "tags": [
+            "time"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

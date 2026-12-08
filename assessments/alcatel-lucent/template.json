@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "alcatel-lucent",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "alcatel_aos": {
+      "label": "Alcatel-Lucent Enterprise OmniSwitch",
+      "versions": [],
+      "checks": [
+        {
+          "id": "alcatel-aos.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration snapshot"
+            ]
+          },
+          "path": "(?mi)^ntp server\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.al-enterprise.com/en/products/switches",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "alcatel-aos.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration snapshot"
+            ]
+          },
+          "path": "(?mi)^swlog output socket\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.al-enterprise.com/en/products/switches",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "alcatel-aos.ssh.authentication.declaration",
+          "title": "SSH authentication declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration snapshot"
+            ]
+          },
+          "path": "(?mi)^aaa authentication ssh\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.al-enterprise.com/en/products/switches",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "alcatel-aos.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration snapshot"
+            ]
+          },
+          "path": "(?mi)^snmp security (\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.al-enterprise.com/en/products/switches",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

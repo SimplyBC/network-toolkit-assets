@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "ruckus",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "ruckus_fastiron": {
+      "label": "Ruckus FastIron",
+      "versions": [],
+      "checks": [
+        {
+          "id": "ruckus-fastiron.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "ruckus-fastiron.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "ruckus-fastiron.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "ruckus-fastiron.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "ruckus-fastiron.ssh.protocol.version",
+          "title": "SSH protocol version",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^ip ssh version\\s+(\\d+)\\s*$",
+          "operator": "minimum",
+          "expected": 2,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "ruckus-fastiron.clock.synchronization",
+          "title": "Clock synchronization",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show ntp status"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:Clock is |Clock status:\\s*)?(synchronized|unsynchronized)\\b",
+          "operator": "all-equal",
+          "expected": "synchronized",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://docs.ruckusnetworks.com/",
+          "tags": [
+            "time"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

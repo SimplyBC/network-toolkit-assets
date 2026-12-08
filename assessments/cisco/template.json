@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "cisco",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "cisco_ios": {
+      "label": "Cisco IOS / IOS XE",
+      "versions": [],
+      "checks": [
+        {
+          "id": "cisco-ios.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.ssh.protocol.version",
+          "title": "SSH protocol version",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^ip ssh version\\s+(\\d+)\\s*$",
+          "operator": "minimum",
+          "expected": 2,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.plaintext.http.disabled.declaration",
+          "title": "Plaintext HTTP disabled declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(no ip http server|ip http server)\\s*$",
+          "operator": "all-equal",
+          "expected": "no ip http server",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-ios.clock.synchronization",
+          "title": "Clock synchronization",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show ntp status"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:Clock is |Clock status:\\s*)?(synchronized|unsynchronized)\\b",
+          "operator": "all-equal",
+          "expected": "synchronized",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "time"
+          ]
+        }
+      ],
+      "assessment": {}
+    },
+    "cisco_nxos": {
+      "label": "Cisco NX-OS",
+      "versions": [],
+      "checks": [
+        {
+          "id": "cisco-nxos.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-nxos.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-nxos.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-nxos.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-nxos.ssh.protocol.version",
+          "title": "SSH protocol version",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^ip ssh version\\s+(\\d+)\\s*$",
+          "operator": "minimum",
+          "expected": 2,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    },
+    "cisco_s300": {
+      "label": "Cisco Small Business",
+      "versions": [],
+      "checks": [
+        {
+          "id": "cisco-s300.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-s300.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-s300.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-s300.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "cisco-s300.plaintext.http.disabled.declaration",
+          "title": "Plaintext HTTP disabled declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(no ip http server|ip http server)\\s*$",
+          "operator": "all-equal",
+          "expected": "no ip http server",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.cisco.com/c/en/us/support/switches/products-command-reference-list.html",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

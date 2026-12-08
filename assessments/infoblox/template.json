@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "infoblox",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "infoblox_nios": {
+      "label": "Infoblox NIOS",
+      "versions": [],
+      "checks": [
+        {
+          "id": "infoblox-nios.clock.synchronization",
+          "title": "Clock synchronization",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show ntp"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:Clock status|Status)\\s*[:=]\\s*(synchronized|unsynchronized)\\s*$",
+          "operator": "all-equal",
+          "expected": "synchronized",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://infoblox-docs.atlassian.net/wiki/spaces/nios86/pages/305954825/show+commands",
+          "tags": [
+            "time"
+          ]
+        },
+        {
+          "id": "infoblox-nios.dns.service.status",
+          "title": "DNS service status",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show status"
+            ]
+          },
+          "path": "(?mi)^\\s*DNS(?: service)?\\s*[:=]\\s*(running|stopped)\\s*$",
+          "operator": "all-equal",
+          "expected": "running",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://infoblox-docs.atlassian.net/wiki/spaces/nios86/pages/305954825/show+commands",
+          "tags": [
+            "services"
+          ]
+        },
+        {
+          "id": "infoblox-nios.dhcp.service.status",
+          "title": "DHCP service status",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show status"
+            ]
+          },
+          "path": "(?mi)^\\s*DHCP(?: service)?\\s*[:=]\\s*(running|stopped)\\s*$",
+          "operator": "all-equal",
+          "expected": "running",
+          "recommendation": "Confirm whether DHCP should run on this member. A stopped service may be intentional for DNS-only members.",
+          "reference": "https://infoblox-docs.atlassian.net/wiki/spaces/nios86/pages/305954825/show+commands",
+          "tags": [
+            "services"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

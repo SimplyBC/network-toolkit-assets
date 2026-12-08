@@ -1,0 +1,435 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "aruba",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "aruba_aoscx": {
+      "label": "Aruba AOS-CX",
+      "versions": [],
+      "checks": [
+        {
+          "id": "aruba-aoscx.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-aoscx.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-aoscx.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-aoscx.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-aoscx.ntp.enablement.declaration",
+          "title": "NTP enablement declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^ntp (enable|disable)\\s*$",
+          "operator": "all-equal",
+          "expected": "enable",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-aoscx.ssh.vrf.declarations",
+          "title": "SSH VRF declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^ssh server vrf (\\S+)\\s*$",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    },
+    "hp_procurve": {
+      "label": "Aruba AOS-Switch / ProCurve",
+      "versions": [],
+      "checks": [
+        {
+          "id": "hp-procurve.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-procurve.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-procurve.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-procurve.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-procurve.telnet.disabled.declaration",
+          "title": "Telnet disabled declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(no telnet-server|telnet-server)\\s*$",
+          "operator": "all-equal",
+          "expected": "no telnet-server",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "hp-procurve.ssh.enablement.declaration",
+          "title": "SSH enablement declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(ip ssh)\\s*$",
+          "operator": "all-equal",
+          "expected": "ip ssh",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    },
+    "aruba_os": {
+      "label": "Aruba Mobility Controller / Conductor",
+      "versions": [],
+      "checks": [
+        {
+          "id": "aruba-os.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:ntp server|sntp server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-os.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^logging\\s+(?:host\\s+)?([0-9][0-9a-fA-F:.]+)\\b",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-os.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:radius-server host|tacacs-server host|radius server|tacacs server)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "aruba-os.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show running-config"
+            ]
+          },
+          "path": "(?mi)^(?:snmp-server user|snmpv3 user)\\s+(\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "management"
+          ]
+        }
+      ],
+      "assessment": {}
+    },
+    "aruba_clearpass": {
+      "label": "Aruba ClearPass",
+      "versions": [],
+      "checks": [
+        {
+          "id": "aruba-clearpass.configured.time.sources",
+          "title": "Configured time sources",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show ntp"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:Primary|Secondary)\\s+NTP\\s*:\\s*(\\S+)",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/PolicyManager/Content/cmds/sho-ntp.htm",
+          "tags": [
+            "time"
+          ]
+        },
+        {
+          "id": "aruba-clearpass.license.status",
+          "title": "License status",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show license"
+            ]
+          },
+          "path": "(?mi)^\\s*(?:License )?Status\\s*[:=]\\s*(valid|invalid|expired)\\s*$",
+          "operator": "all-equal",
+          "expected": "valid",
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/",
+          "tags": [
+            "licensing"
+          ]
+        },
+        {
+          "id": "clearpass.guest-https",
+          "title": "Guest administration requires HTTPS",
+          "source": {
+            "transport": "api",
+            "commands": [
+              "/guest/authentication"
+            ]
+          },
+          "path": "g_admin_access_guest_require_https",
+          "operator": "all-equal",
+          "expected": "true",
+          "recommendation": "Require HTTPS for Guest administration after confirming the intended access design.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/Guest/Content/AdministrationTasks1/API_Explorer.htm",
+          "tags": [
+            "guest"
+          ]
+        },
+        {
+          "id": "clearpass.guest-password-length",
+          "title": "Guest generated password minimum",
+          "source": {
+            "transport": "api",
+            "commands": [
+              "/guestmanager"
+            ]
+          },
+          "path": "random_password_length",
+          "operator": "minimum",
+          "expected": 12,
+          "recommendation": "Review generated guest password length against the guest access policy; this is not the administrator password policy.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/Guest/Content/AdministrationTasks1/API_Explorer.htm",
+          "tags": [
+            "guest"
+          ]
+        },
+        {
+          "id": "clearpass.guest-login-https",
+          "title": "Guest login pages require HTTPS",
+          "source": {
+            "transport": "api",
+            "commands": [
+              "/weblogin"
+            ]
+          },
+          "path": "_embedded.items.*.require_https",
+          "operator": "all-equal",
+          "expected": "true",
+          "recommendation": "Review HTTPS on each guest login page. Validate captive portal compatibility and the certificate before changes.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/Guest/Content/AdministrationTasks1/API_Explorer.htm",
+          "tags": [
+            "guest"
+          ]
+        },
+        {
+          "id": "clearpass.service-monitor-mode",
+          "title": "Services enforce rather than monitor policy",
+          "source": {
+            "transport": "api",
+            "commands": [
+              "/config/service"
+            ]
+          },
+          "path": "_embedded.items.*.monitor_mode",
+          "operator": "all-equal",
+          "expected": "false",
+          "recommendation": "Review monitor-only services. Monitor mode can be intentional during rollout; do not change it without service-owner approval.",
+          "reference": "https://arubanetworking.hpe.com/techdocs/ClearPass/6.11/Guest/Content/AdministrationTasks1/API_Explorer.htm",
+          "tags": [
+            "policy"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

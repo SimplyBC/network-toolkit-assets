@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "engine": 3,
+  "vendor": "juniper",
+  "version": "1.0.0",
+  "sequence": 1,
+  "issuedAt": 1796744762,
+  "expiresAt": 1828280762,
+  "products": {
+    "juniper_junos": {
+      "label": "Juniper Junos",
+      "versions": [],
+      "checks": [
+        {
+          "id": "juniper-junos.ssh.declaration",
+          "title": "SSH declaration",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration | display set"
+            ]
+          },
+          "path": "(?m)^set system services (ssh)(?:\\s|$)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "juniper-junos.time.source.declarations",
+          "title": "Time source declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration | display set"
+            ]
+          },
+          "path": "(?m)^set system ntp server (\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "juniper-junos.remote.logging.declarations",
+          "title": "Remote logging declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration | display set"
+            ]
+          },
+          "path": "(?m)^set system syslog host (\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "juniper-junos.central.authentication.server.declarations",
+          "title": "Central authentication server declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration | display set"
+            ]
+          },
+          "path": "(?m)^set system (?:radius-server|tacplus-server) (\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "juniper-junos.snmpv3.user.declarations",
+          "title": "SNMPv3 user declarations",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show configuration | display set"
+            ]
+          },
+          "path": "(?m)^set snmp v3 usm local-engine user (\\S+)",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "juniper-junos.chassis.alarm.count",
+          "title": "Chassis alarm count",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show chassis alarms"
+            ]
+          },
+          "path": "(?mi)^\\s*(\\d+) alarms? currently active\\s*$",
+          "operator": "range",
+          "expected": [
+            0,
+            0
+          ],
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "hardware"
+          ]
+        },
+        {
+          "id": "juniper-junos.system.alarm.count",
+          "title": "System alarm count",
+          "source": {
+            "transport": "ssh",
+            "commands": [
+              "show system alarms"
+            ]
+          },
+          "path": "(?mi)^\\s*(\\d+) alarms? currently active\\s*$",
+          "operator": "range",
+          "expected": [
+            0,
+            0
+          ],
+          "recommendation": "Review this explicit setting against the customer policy. Confirm service availability independently; a configuration declaration does not prove reachability.",
+          "reference": "https://www.juniper.net/documentation/us/en/software/junos/",
+          "tags": [
+            "hardware"
+          ]
+        }
+      ],
+      "assessment": {}
+    }
+  }
+}

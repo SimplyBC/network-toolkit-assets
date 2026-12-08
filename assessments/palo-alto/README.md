@@ -1,6 +1,6 @@
 # Palo Alto health assessment module
 
-`template.json` is the current version 0.9.0 module used by the local NTK test app.
+`template.json` is the current version 1.0.0 module used by the local NTK test app.
 One vendor file contains both PAN-OS firewall and Panorama product settings.
 
 Edit this file to maintain the checks, expected values and assessment policies.

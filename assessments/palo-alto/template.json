@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "engine": 2,
   "vendor": "palo-alto",
-  "version": "0.9.0",
-  "sequence": 3,
-  "issuedAt": 1796741826,
-  "expiresAt": 1812293886,
+  "version": "1.0.0",
+  "sequence": 4,
+  "issuedAt": 1796745190,
+  "expiresAt": 1812297190,
   "products": {
     "firewall": {
       "label": "PAN-OS firewall",
@@ -159,7 +159,7 @@
           "path": ".//mgt-config/password-complexity/minimum-length",
           "operator": "minimum",
           "expected": 12,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -171,7 +171,7 @@
           "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -183,7 +183,7 @@
           "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -195,7 +195,7 @@
           "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -207,7 +207,7 @@
           "path": ".//mgt-config/password-complexity/minimum-special-characters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -219,7 +219,7 @@
           "path": ".//mgt-config/password-complexity/password-history-count",
           "operator": "minimum",
           "expected": 24,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -736,7 +736,7 @@
           "path": ".//mgt-config/password-complexity/minimum-length",
           "operator": "minimum",
           "expected": 12,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -748,7 +748,7 @@
           "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -760,7 +760,7 @@
           "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -772,7 +772,7 @@
           "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -784,7 +784,7 @@
           "path": ".//mgt-config/password-complexity/minimum-special-characters",
           "operator": "minimum",
           "expected": 1,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"
@@ -796,7 +796,7 @@
           "path": ".//mgt-config/password-complexity/password-history-count",
           "operator": "minimum",
           "expected": 24,
-          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "recommendation": "Review local-account requirements against the organisation’s password policy.",
           "reference": "https://docs.paloaltonetworks.com/best-practices",
           "tags": [
             "management"

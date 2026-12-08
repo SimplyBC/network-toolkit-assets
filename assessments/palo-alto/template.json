@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "engine": 1,
+  "vendor": "palo-alto",
+  "version": "1.0.0",
+  "sequence": 2,
+  "issuedAt": 1796741826,
+  "expiresAt": 1812293886,
+  "products": {
+    "firewall": {
+      "label": "PAN-OS firewall",
+      "versions": [
+        10,
+        11,
+        12
+      ],
+      "checks": [
+        {
+          "id": "management.disable-http",
+          "title": "Plaintext HTTP management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-http",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.disable-telnet",
+          "title": "Telnet management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-telnet",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.permitted",
+          "title": "Management permitted addresses",
+          "path": ".//devices/entry/deviceconfig/system/permitted-ip/entry",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Restrict management to approved administration networks.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.idle",
+          "title": "Administrator idle timeout",
+          "path": ".//devices/entry/deviceconfig/setting/management/idle-timeout",
+          "operator": "range",
+          "expected": [
+            1,
+            30
+          ],
+          "recommendation": "Use a non-zero timeout of at most 30 minutes; confirm organisational requirements.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-attempts",
+          "title": "Administrator failed-login threshold",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/failed-attempts",
+          "operator": "range",
+          "expected": [
+            1,
+            5
+          ],
+          "recommendation": "Review a finite login-failure threshold and recovery procedure.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-time",
+          "title": "Administrator lockout duration",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/lockout-time",
+          "operator": "minimum",
+          "expected": 15,
+          "recommendation": "Review a lockout duration of at least 15 minutes against policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "time.redundancy",
+          "title": "Distinct configured NTP servers",
+          "path": ".//devices/entry/deviceconfig/system/ntp-servers/*/ntp-server-address",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure distinct trusted time sources; this does not verify synchronisation.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "dns.redundancy",
+          "title": "Distinct configured DNS servers",
+          "path": ".//devices/entry/deviceconfig/system/dns-setting/servers/*",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure independent resolvers; this does not verify reachability.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.auto-acquire-commit-lock",
+          "title": "Automatic commit lock",
+          "path": ".//devices/entry/deviceconfig/setting/management/auto-acquire-commit-lock",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.enable-certificate-expiration-check",
+          "title": "Certificate expiration checking",
+          "path": ".//devices/entry/deviceconfig/setting/management/enable-certificate-expiration-check",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.enabled",
+          "title": "Local password complexity enabled",
+          "path": ".//mgt-config/password-complexity/enabled",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-length",
+          "title": "Local password minimum length",
+          "path": ".//mgt-config/password-complexity/minimum-length",
+          "operator": "minimum",
+          "expected": 14,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-uppercase-letters",
+          "title": "Local password minimum uppercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-lowercase-letters",
+          "title": "Local password minimum lowercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-numeric-letters",
+          "title": "Local password minimum numeric letters",
+          "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-special-characters",
+          "title": "Local password minimum special characters",
+          "path": ".//mgt-config/password-complexity/minimum-special-characters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.password-history-count",
+          "title": "Local password password history count",
+          "path": ".//mgt-config/password-complexity/password-history-count",
+          "operator": "minimum",
+          "expected": 24,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "policy.rematch",
+          "title": "Session rematch on commit",
+          "path": ".//devices/entry/deviceconfig/setting/config/rematch",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review session-rematch behaviour and application impact.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "policy"
+          ]
+        },
+        {
+          "id": "policy.log-end",
+          "title": "Security rules log at session end",
+          "path": ".//rulebase/security/rules/entry/log-end",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review logging on applicable rules; absent declarations and rule inheritance require separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "policy"
+          ]
+        },
+        {
+          "id": "profiles.antivirus",
+          "title": "Antivirus decoder action",
+          "path": ".//profiles/virus/entry/decoder/entry/action",
+          "operator": "all-equal",
+          "expected": "reset-both",
+          "recommendation": "Review each enabled antivirus decoder action against the intended policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "profiles"
+          ]
+        },
+        {
+          "id": "profiles.wildfire",
+          "title": "WildFire decoder action",
+          "path": ".//profiles/virus/entry/decoder/entry/wildfire-action",
+          "operator": "all-equal",
+          "expected": "reset-both",
+          "recommendation": "Review WildFire verdict enforcement and exceptions.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "profiles"
+          ]
+        }
+      ]
+    },
+    "panorama": {
+      "label": "Panorama",
+      "versions": [
+        10,
+        11,
+        12
+      ],
+      "checks": [
+        {
+          "id": "management.disable-http",
+          "title": "Plaintext HTTP management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-http",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.disable-telnet",
+          "title": "Telnet management disabled",
+          "path": ".//devices/entry/deviceconfig/system/service/disable-telnet",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Disable plaintext management after confirming HTTPS/SSH access.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.permitted",
+          "title": "Management permitted addresses",
+          "path": ".//devices/entry/deviceconfig/system/permitted-ip/entry",
+          "operator": "count-minimum",
+          "expected": 1,
+          "recommendation": "Restrict management to approved administration networks.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.idle",
+          "title": "Administrator idle timeout",
+          "path": ".//devices/entry/deviceconfig/setting/management/idle-timeout",
+          "operator": "range",
+          "expected": [
+            1,
+            30
+          ],
+          "recommendation": "Use a non-zero timeout of at most 30 minutes; confirm organisational requirements.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-attempts",
+          "title": "Administrator failed-login threshold",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/failed-attempts",
+          "operator": "range",
+          "expected": [
+            1,
+            5
+          ],
+          "recommendation": "Review a finite login-failure threshold and recovery procedure.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.lockout-time",
+          "title": "Administrator lockout duration",
+          "path": ".//devices/entry/deviceconfig/setting/management/admin-lockout/lockout-time",
+          "operator": "minimum",
+          "expected": 15,
+          "recommendation": "Review a lockout duration of at least 15 minutes against policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "time.redundancy",
+          "title": "Distinct configured NTP servers",
+          "path": ".//devices/entry/deviceconfig/system/ntp-servers/*/ntp-server-address",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure distinct trusted time sources; this does not verify synchronisation.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "dns.redundancy",
+          "title": "Distinct configured DNS servers",
+          "path": ".//devices/entry/deviceconfig/system/dns-setting/servers/*",
+          "operator": "distinct-minimum",
+          "expected": 2,
+          "recommendation": "Configure independent resolvers; this does not verify reachability.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.auto-acquire-commit-lock",
+          "title": "Automatic commit lock",
+          "path": ".//devices/entry/deviceconfig/setting/management/auto-acquire-commit-lock",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "management.enable-certificate-expiration-check",
+          "title": "Certificate expiration checking",
+          "path": ".//devices/entry/deviceconfig/setting/management/enable-certificate-expiration-check",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Review and enable this control if appropriate to the operational design.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.enabled",
+          "title": "Local password complexity enabled",
+          "path": ".//mgt-config/password-complexity/enabled",
+          "operator": "all-equal",
+          "expected": "yes",
+          "recommendation": "Enable local password complexity; externally authenticated users need separate review.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-length",
+          "title": "Local password minimum length",
+          "path": ".//mgt-config/password-complexity/minimum-length",
+          "operator": "minimum",
+          "expected": 14,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-uppercase-letters",
+          "title": "Local password minimum uppercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-uppercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-lowercase-letters",
+          "title": "Local password minimum lowercase letters",
+          "path": ".//mgt-config/password-complexity/minimum-lowercase-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-numeric-letters",
+          "title": "Local password minimum numeric letters",
+          "path": ".//mgt-config/password-complexity/minimum-numeric-letters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.minimum-special-characters",
+          "title": "Local password minimum special characters",
+          "path": ".//mgt-config/password-complexity/minimum-special-characters",
+          "operator": "minimum",
+          "expected": 1,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        },
+        {
+          "id": "password.password-history-count",
+          "title": "Local password password history count",
+          "path": ".//mgt-config/password-complexity/password-history-count",
+          "operator": "minimum",
+          "expected": 24,
+          "recommendation": "Review local-account requirements against the organisation\u2019s password policy.",
+          "reference": "https://docs.paloaltonetworks.com/best-practices",
+          "tags": [
+            "management"
+          ]
+        }
+      ]
+    }
+  }
+}
